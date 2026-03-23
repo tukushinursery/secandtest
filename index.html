@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>山田太郎 | Web Designer Portfolio</title>
+    <style>
+        /* --- CSS変数（カラースキーム・テーマ管理） --- */
+        :root {
+            --bg-color: #ECF0F1;      /* ライトグレー */
+            --text-color: #2C3E50;    /* ダークブルー */
+            --accent-color: #E74C3C;  /* レッド */
+            --card-bg: #FFFFFF;       /* カード背景（ライト） */
+            --nav-bg: rgba(236, 240, 241, 0.9);
+            --border-color: #BDC3C7;
+            --transition-speed: 0.3s;
+        }
+
+        /* ダークモード用カラー */
+        [data-theme="dark"] {
+            --bg-color: #1A252F;      /* 背景をさらに暗く */
+            --text-color: #ECF0F1;    /* テキストを明るく */
+            --accent-color: #E74C3C;  /* アクセントはそのまま */
+            --card-bg: #2C3E50;       /* カード背景（ダーク） */
+            --nav-bg: rgba(26, 37, 47, 0.9);
+            --border-color: #34495E;
+        }
+
+        /* --- リセット & ベーススタイル --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+        }
+
+        a {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: color var(--transition-speed);
+        }
+
+        a:hover {
+            color: var(--accent-color);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* --- レイアウト共通 --- */
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-color);
+            margin: 15px auto 0;
+        }
+
+        /* --- ボタン --- */
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background-color: var(--accent-color);
+            color: #FFF;
+            border-radius: 50px;
+            font-weight: bold;
+            border: 2px solid var(--accent-color);
+            transition: all var(--transition-speed);
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--accent-color);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-color);
+            border-color: var(--text-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+        }
+
+        /* --- ヘッダー・ナビゲーション --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: background-color var(--transition-speed);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-weight: bold;
+        }
+
+        #theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--text-color);
+            padding: 5px;
+            transition: transform 0.2s;
+        }
+
+        #theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        /* --- 1. ヒーローセクション --- */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            padding-top: 80px; 
+            background: linear-gradient(135deg, transparent 0%, rgba(44, 62, 80, 0.05) 100%);
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        /* --- 2. 自己紹介セクション --- */
+        .about-wrapper {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img {
+            flex: 1;
+            text-align: center;
+        }
+
+        .about-img img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--card-bg);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .about-text {
+            flex: 2;
+        }
+
+        .about-text h3 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* --- 3. スキルセクション --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .skill-card {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform var(--transition-speed);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-card h3 {
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 10px;
+        }
+
+        .skill-card ul {
+            list-style: none;
+        }
+
+        .skill-card li {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .skill-card li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+        }
+
+        /* --- 4. 実績セクション --- */
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .work-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all var(--transition-speed);
+        }
+
+        .work-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .work-img {
+            width: 100%;
+            height: 220px;
+            background-color: var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-color);
+            font-size: 1.2rem;
+            font-weight: bold;
+            opacity: 0.9;
+        }
+
+        .work-info {
+            padding: 25px;
+        }
+
+        .work-info h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .work-info .tag {
+            display: inline-block;
+            font-size: 0.8rem;
+            background-color: var(--bg-color);
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+
+        .work-info p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        /* --- 5. お問い合わせセクション --- */
+        .contact-intro {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color var(--transition-speed);
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        textarea {
+            resize: vertical;
+            height: 180px;
+        }
+
+        .sns-links {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .sns-links a {
+            font-size: 1.1rem;
+            margin: 0 15px;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* --- フッター --- */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            background-color: var(--card-bg);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* --- アニメーション (Scroll Reveal) --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- レスポンシブ対応 (スマホ用) --- */
+        @media (max-width: 768px) {
+            .hero-buttons { 
+                flex-direction: column; 
+            }
+            .about-wrapper { 
+                flex-direction: column; 
+                text-align: center; 
+            }
+            .nav-links { 
+                display: none; /* スマホ時は非表示（実運用ではハンバーガーメニューを推奨） */ 
+            }
+            #theme-toggle {
+                display: block;
+                margin-left: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Taro.Design</div>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#works">Works</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <button id="theme-toggle" aria-label="Toggle Dark Mode">🌙</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="container hero-content reveal">
+                <h1>Colors Logic,<br>Designs Magic.</h1>
+                <p>色彩検定1級の知識と確かなコーディング技術で、企業の想いを「伝わる」形に。<br>CVR向上に貢献するWebデザインを提供します。</p>
+                <div class="hero-buttons">
+                    <a href="#works" class="btn">実績を見る</a>
+                    <a href="#contact" class="btn btn-outline">お問い合わせ</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="container reveal">
+                <h2 class="section-title">Who I Am</h2>
+                <div class="about-wrapper">
+                    <div class="about-img">
+                        <img src="https://via.placeholder.com/250x250/BDC3C7/2C3E50?text=Profile" alt="山田太郎のプロフィール">
+                    </div>
+                    <div class="about-text">
+                        <h3>はじめまして、Webデザイナーの山田太郎です。</h3>
+                        <p>都内の制作会社で3年間、企業のコーポレートサイトや商品LPの制作に従事し、現在はフリーランスとして活動しています。</p>
+                        <p><span class="highlight">強み：</span> ただ綺麗なだけでなく、色彩心理学に基づいた配色設計が得意です。「信頼感を与える青」「購買意欲をそそる赤」など、目的に合わせた色使いでビジネスの課題解決をサポートします。</p>
+                        <p><span class="highlight">趣味：</span> 街中の看板の配色分析、カフェ巡り。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <div class="container reveal">
+                <h2 class="section-title">My Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <h3>Design</h3>
+                        <ul>
+                            <li>Figma / Adobe XD (ワイヤーフレーム・プロトタイプ作成)</li>
+                            <li>Photoshop (写真補正・バナー作成)</li>
+                            <li>Illustrator (ロゴ・アイコン作成)</li>
+                            <li>色彩検定1級 (AFT認定)</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Development</h3>
+                        <ul>
+                            <li>HTML5 (セマンティックなマークアップ)</li>
+                            <li>CSS3 / SCSS (Flexbox, Grid, BEM設計)</li>
+                            <li>JavaScript (DOM操作, アニメーション)</li>
+                            <li>WordPress (オリジナルテーマ作成)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="works">
+            <div class="container reveal">
+                <h2 class="section-title">Selected Works</h2>
+                <div class="works-grid">
+                    <div class="work-card">
+                        <div class="work-img" style="background-color: #2C3E50; color: #ECF0F1;">Image: Case 1</div>
+                        <div class="work-info">
+                            <h4>株式会社テックスタイル</h4>
+                            <span class="tag">コーポレートサイト</span>
+                            <p>信頼感を重視したネイビー基調のデザイン。レスポンシブ対応によりスマホからの問い合わせが120%増加。</p>
+                        </div>
+                    </div>
+                    <div class="work-card">
+                        <div class="work-img" style="background-color: #F8C8D8; color: #2C3E50;">Image: Case 2</div>
+                        <div class="work-info">
+                            <h4>美容液「Lumiere」</h4>
+                            <span class="tag">ランディングページ</span>
+                            <p>ターゲット層（30代女性）に響くゴールドとピンクの配色。FV（ファーストビュー）の離脱率改善に貢献。</p>
+                        </div>
+                    </div>
+                    <div class="work-card">
+                        <div class="work-img" style="background-color: #D35400; color: #FFF;">Image: Case 3</div>
+                        <div class="work-info">
+                            <h4>カフェ「Sun & Beans」</h4>
+                            <span class="tag">店舗サイト</span>
+                            <p>暖色系で居心地の良さを表現。メニューのシズル感を引き立てるレイアウト。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container reveal">
+                <h2 class="section-title">Get In Touch</h2>
+                <div class="contact-intro">
+                    <p>制作のご依頼、お見積もり、その他ご相談はお気軽にどうぞ。<br>2営業日以内に返信いたします。</p>
+                </div>
+                <form action="#" method="POST" onsubmit="event.preventDefault(); alert('メッセージを送信しました！（デモ用）');">
+                    <input type="text" placeholder="お名前" required>
+                    <input type="email" placeholder="メールアドレス" required>
+                    <textarea placeholder="お問い合わせ内容" required></textarea>
+                    <button type="submit" class="btn">送信する</button>
+                </form>
+                <div class="sns-links">
+                    <a href="#" target="_blank">𝕏 (Twitter)</a>
+                    <a href="#" target="_blank">📷 Instagram</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Yamada Taro. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // --- ダークモード切り替え機能 ---
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const currentTheme = localStorage.getItem('theme');
+
+        // ローカルストレージに保存されたテーマを適用
+        if (currentTheme) {
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            if (currentTheme === 'dark') {
+                themeToggleBtn.textContent = '☀️';
+            }
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            let theme = document.documentElement.getAttribute('data-theme');
+            if (theme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('theme', 'light');
+                themeToggleBtn.textContent = '🌙';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggleBtn.textContent = '☀️';
+            }
+        });
+
+        // --- スクロールフェードインアニメーション ---
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOptions = {
+            threshold: 0.15, // 要素が15%画面に入ったら発火
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // 一度発火したら監視を解除
+                }
+            });
+        }, revealOptions);
+
+        revealElements.forEach(el => {
+            revealOnScroll.observe(el);
+        });
+
+        // --- スムーススクロール (アンカーリンク) ---
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                const headerOffset = 80; // 固定ヘッダーの高さ分ズラす
+                const elementPosition = targetElement.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: "smooth"
+                });
+            });
+        });
+    </script>
+</body>
+</html>
